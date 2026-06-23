@@ -1,7 +1,14 @@
-export class Product {
-    id: number = 0;
-    name: string = "";
-    price: number = 0;
-    imageUrl: string = "";
-
+export interface Product {
+  _id?: string;
+  productId?: string;
+  name: string;
+  price: number;
+  imageUrl: string;
+  category?: string;
+  rating?: number;
+  sold?: number;
+  stock?: number;
+  discount?: number;
+  location?: string;
+  quantity?: number;
 }

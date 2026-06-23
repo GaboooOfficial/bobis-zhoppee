@@ -1,13 +1,72 @@
-<mat-toolbar color="primary">
-    <mat-toolbar-row>
-        <a href="/products" mat-button>Products</a>
-        <a href="/cart" mat-button>Cart</a>
-    </mat-toolbar-row>
-</mat-toolbar>
+<header class="market-header">
+  <div class="top-line">
+    <nav>
+      <a routerLink="/products">Seller Centre</a>
+      <a routerLink="/products">Start Selling</a>
+      <a routerLink="/products">Download</a>
+      <span>Follow us on</span>
+      <strong>f</strong>
+      <strong>ig</strong>
+    </nav>
 
-<div class="container text-center">
-    <h1>LAZSHOPEE</h1>
-    <h2>SHOP NOW!</h2>
-</div>
+    <nav>
+      <a routerLink="/products">Notifications</a>
+      <a routerLink="/products">Help</a>
+      <a routerLink="/products">English</a>
+      <a routerLink="/products">Sign Up</a>
+      <a routerLink="/products">Login</a>
+    </nav>
+  </div>
+
+  <div class="main-line">
+    <a routerLink="/products" class="brand">
+      <span class="shopee-logo" aria-label="Shopee logo">
+        <span class="shopee-bag">S</span>
+        <span class="shopee-word">Shopee</span>
+      </span>
+    </a>
+
+    <div class="header-search">
+      <input
+        type="search"
+        [(ngModel)]="searchTerm"
+        (keyup.enter)="searchProducts()"
+        placeholder="JisuLife Mega Fan Day"
+      />
+      <button type="button" (click)="searchProducts()">Search</button>
+      <div class="trend-links">
+        <a routerLink="/products" [queryParams]="{ search: 'cleanser' }">COSRX Salicylic Acid Cleanser</a>
+        <a routerLink="/products" [queryParams]="{ search: 'speaker' }">Mini Speaker</a>
+        <a routerLink="/products" [queryParams]="{ search: 'watch' }">Smart Watch</a>
+        <a routerLink="/products" [queryParams]="{ search: 'shorts' }">Running Shorts</a>
+      </div>
+    </div>
+
+    <div class="cart-menu">
+      <a routerLink="/cart" class="cart-button" aria-label="Shopping cart">
+        <span class="cart-icon">Cart</span>
+        <span class="cart-count">{{ cartCount }}</span>
+      </a>
+
+      <div class="cart-preview">
+        <p class="preview-title">Recently Added Products</p>
+        <div *ngIf="cartItems.length === 0" class="preview-empty">No products in cart yet.</div>
+
+        <div class="preview-item" *ngFor="let item of cartItems.slice(0, 5)">
+          <img [src]="'assets/images/' + item.imageUrl" [alt]="item.name" />
+          <span>{{ item.name }}</span>
+          <strong>PHP {{ item.price | number: "1.0-0" }}</strong>
+        </div>
+
+        <div class="preview-footer" *ngIf="cartItems.length > 0">
+          <span>{{ cartItems.length }} product(s) in cart</span>
+          <a routerLink="/cart">View My Shopping Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
 
 <router-outlet></router-outlet>
+
+<button class="chat-button" type="button">Chat</button>

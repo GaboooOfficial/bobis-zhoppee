@@ -1,0 +1,83 @@
+<main class="detail-page" *ngIf="product">
+  <nav class="breadcrumbs">
+    <a routerLink="/products">Shopee</a>
+    <span>></span>
+    <a routerLink="/products" [queryParams]="{ category: product.category }">{{ product.category }}</a>
+    <span>></span>
+    <strong>{{ product.name }}</strong>
+  </nav>
+
+  <section class="product-panel">
+    <div class="gallery">
+      <img class="main-image" [src]="'assets/images/' + product.imageUrl" [alt]="product.name" />
+      <div class="thumb-row">
+        <img [src]="'assets/images/' + product.imageUrl" [alt]="product.name" />
+      </div>
+      <div class="share-row">
+        <span>Share:</span>
+        <button type="button">f</button>
+        <button type="button">m</button>
+        <button type="button">p</button>
+        <span class="favorite">Favorite (202)</span>
+      </div>
+    </div>
+
+    <div class="product-copy">
+      <h1><span class="mall-badge">Mall</span>{{ product.name }}</h1>
+
+      <div class="rating-row">
+        <strong>{{ product.rating || 4.8 }}</strong>
+        <span class="stars">★★★★★</span>
+        <span>{{ (product.sold || 0) / 10 | number: "1.0-0" }} Ratings</span>
+        <span>{{ product.sold || 0 }} Sold</span>
+      </div>
+
+      <div class="price-box">PHP {{ product.price | number: "1.2-2" }}</div>
+
+      <div class="info-grid">
+        <span>Shipping</span>
+        <p>Free shipping from {{ product.location || 'Metro Manila' }}. Arrives in 2-4 days.</p>
+
+        <span>Guarantee</span>
+        <p>100% Authentic · Free & Easy Returns</p>
+
+        <span>Stock</span>
+        <p>{{ product.stock || 99 }} pieces available</p>
+
+        <span>Quantity</span>
+        <div class="quantity-control">
+          <button type="button" (click)="decreaseQuantity()">-</button>
+          <strong>{{ quantity }}</strong>
+          <button type="button" (click)="increaseQuantity()">+</button>
+        </div>
+      </div>
+
+      <p *ngIf="message" class="detail-message">{{ message }}</p>
+
+      <div class="action-row">
+        <button type="button" class="add-cart" (click)="addToCart()">Add To Cart</button>
+        <button type="button" class="buy-now" (click)="buyNow()">Buy Now</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="seller-panel">
+    <div class="shop-avatar">LS</div>
+    <div>
+      <h2>Shopee Mall</h2>
+      <p>Active 4 minutes ago</p>
+      <button type="button">Chat Now</button>
+      <button type="button">View Shop</button>
+    </div>
+    <dl>
+      <div><dt>Ratings</dt><dd>1.5M</dd></div>
+      <div><dt>Products</dt><dd>5.4K</dd></div>
+      <div><dt>Response Rate</dt><dd>98%</dd></div>
+      <div><dt>Joined</dt><dd>7 years ago</dd></div>
+    </dl>
+  </section>
+</main>
+
+<main class="detail-page" *ngIf="!product">
+  <section class="product-panel loading">Loading product...</section>
+</main>

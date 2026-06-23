@@ -1,1 +1,90 @@
-<p>cart-list works!</p>
+<main class="cart-page">
+  <section class="cart-header">
+    <div>
+      <p class="eyebrow">Shopping cart</p>
+      <h1>Your Cart</h1>
+    </div>
+    <a routerLink="/products" class="continue-link">Continue Shopping</a>
+  </section>
+
+  <p *ngIf="message" class="cart-message">{{ message }}</p>
+
+  <section *ngIf="cartItems.length === 0" class="empty-cart">
+    <h2>Your cart is empty</h2>
+    <p>Add products from the marketplace and they will be saved in MongoDB.</p>
+    <a routerLink="/products" class="primary-link">Browse Products</a>
+  </section>
+
+  <section class="cart-layout" *ngIf="cartItems.length > 0">
+    <div class="cart-list">
+      <div class="cart-table-head">
+        <span>Product</span>
+        <span>Unit Price</span>
+        <span>Quantity</span>
+        <span>Total</span>
+        <span>Action</span>
+      </div>
+
+      <article *ngFor="let item of cartItems" class="cart-item-card">
+        <div class="product-cell">
+          <img
+            [src]="'assets/images/' + item.imageUrl"
+            [alt]="item.name"
+            class="product-img"
+            onerror="this.src = 'assets/images/placeholder.png'"
+          />
+          <div>
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.category || 'Product' }}</p>
+          </div>
+        </div>
+
+        <div class="price-cell">PHP {{ item.price | number: "1.2-2" }}</div>
+
+        <div class="quantity-cell">
+          <button type="button" (click)="updateQuantity(item, (item.quantity || 1) - 1)">-</button>
+          <span>{{ item.quantity || 1 }}</span>
+          <button type="button" (click)="updateQuantity(item, (item.quantity || 1) + 1)">+</button>
+        </div>
+
+        <div class="line-total">
+          PHP {{ item.price * (item.quantity || 1) | number: "1.2-2" }}
+        </div>
+
+        <button
+          type="button"
+          (click)="deleteItem(item)"
+          class="btn-delete"
+          title="Remove from cart"
+        >
+          Delete
+        </button>
+      </article>
+    </div>
+
+    <aside class="cart-summary">
+      <h2>Order Summary</h2>
+      <div class="summary-row">
+        <span>Items</span>
+        <strong>{{ getTotalItems() }}</strong>
+      </div>
+      <div class="summary-row">
+        <span>Merchandise subtotal</span>
+        <strong>PHP {{ totalPrice | number: "1.2-2" }}</strong>
+      </div>
+      <div class="summary-row muted">
+        <span>Shipping</span>
+        <strong>Free</strong>
+      </div>
+      <div class="summary-total">
+        <span>Total Payment</span>
+        <strong>PHP {{ totalPrice | number: "1.2-2" }}</strong>
+      </div>
+
+      <button type="button" (click)="checkOut()" class="btn-checkout">
+        Check Out
+      </button>
+      <button type="button" (click)="clearCart()" class="btn-clear">Clear Cart</button>
+    </aside>
+  </section>
+</main>

@@ -1,14 +1,40 @@
-<div class="container">
-    <h3>Just for you</h3>
-    <div fxLayout="row wrap" fxLayoutGap="50px grid">
-        <div *ngFor="let product of products">
-            <mat-card class="product-card" appearance="outlined">
-                <img mat-card-image src="/assets/images/{{product.imageUrl}}">
-                <mat-card-content>
-                    <mat-card-title>{{product.name}}</mat-card-title>
-                    <mat-card-subtitle>{{product.price | currency: 'PHP'}}</mat-card-subtitle>
-                </mat-card-content>
-            </mat-card>
+<main class="market-page">
+  <section class="category-strip" aria-label="Product categories">
+    <button
+      type="button"
+      *ngFor="let category of categories"
+      [class.active]="category === selectedCategory"
+      (click)="selectCategory(category)"
+    >
+      {{ category }}
+    </button>
+  </section>
+
+  <p *ngIf="message" class="product-message">{{ message }}</p>
+
+  <section class="daily-header">
+    <h1>Daily Discover</h1>
+  </section>
+
+  <div *ngIf="isLoading" class="loading-state">Loading products...</div>
+
+  <section class="product-grid" *ngIf="!isLoading">
+    <a class="product-card" *ngFor="let product of products" [routerLink]="['/products', product._id]">
+      <div class="image-wrap">
+        <img src="/assets/images/{{ product.imageUrl }}" [alt]="product.name" />
+        <span class="discount" *ngIf="product.discount">-{{ product.discount }}%</span>
+        <span class="mall-tag">Mall</span>
+      </div>
+
+      <div class="product-info">
+        <p class="product-name">{{ product.name }}</p>
+        <p class="deal-line">Suit Deal</p>
+        <div class="price-row">
+          <strong>PHP {{ product.price | number: "1.0-0" }}</strong>
+          <span>{{ product.sold || 0 }} sold</span>
         </div>
-    </div>
-</div>
+        <button type="button" class="quick-add" (click)="addToCart(product, $event)">Add to Cart</button>
+      </div>
+    </a>
+  </section>
+</main>
